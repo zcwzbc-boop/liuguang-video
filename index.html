@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f0f12" />
+  <title>流光 · 视频分享</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="流光首页"><span class="brand-mark">▶</span><span>流光</span></a>
+    <nav aria-label="主导航"><a class="active" href="#discover">发现</a><a href="#trending">热门</a><a href="#about">关于</a></nav>
+    <div class="header-actions"><button class="icon-btn" id="themeBtn" aria-label="切换主题">☼</button><button class="upload-btn" id="openUpload"><span>＋</span> 上传视频</button></div>
+  </header>
+  <main>
+    <section class="hero" id="discover"><div class="hero-glow glow-one"></div><div class="hero-glow glow-two"></div><p class="eyebrow"><span></span> 分享此刻，连接世界</p><h1>每一帧，都值得<br><em>被看见</em></h1><p class="hero-copy">上传你的故事，发现来自世界各地的精彩瞬间。<br>简单分享，自由下载。</p><div class="hero-actions"><button class="primary" id="heroUpload">开始上传 <span>↗</span></button><a class="ghost" href="#videos">浏览视频 <span>↓</span></a></div><div class="trust-row"><span>✓ 支持 MP4 / WebM / MOV</span><span>✓ 一键免费下载</span><span>✓ 无需注册即可体验</span></div></section>
+    <section class="content" id="videos"><div class="section-head"><div><p class="section-kicker">EXPLORE</p><h2>发现精彩</h2></div><label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="搜索视频..." /></label></div><div class="filter-row" id="filters"><button class="selected" data-filter="全部">全部</button><button data-filter="旅行">旅行</button><button data-filter="生活">生活</button><button data-filter="自然">自然</button><button data-filter="美食">美食</button><button data-filter="创意">创意</button></div><div class="video-grid" id="videoGrid"></div><div class="empty" id="emptyState" hidden><strong>没有找到相关视频</strong><span>换个关键词试试看吧</span></div></section>
+    <section class="cta" id="about"><div><span class="spark">✦</span><h2>你的故事，正在等待被发现</h2><p>现在上传第一个视频，让灵感开始流动。</p></div><button class="primary light" id="ctaUpload">上传我的视频 <span>↗</span></button></section>
+  </main>
+  <footer><a class="brand" href="#"><span class="brand-mark">▶</span><span>流光</span></a><p>让每一个好故事，都能自由流动。</p><span>© 2026 流光视频</span></footer>
+  <dialog id="uploadDialog"><form method="dialog" class="modal" id="uploadForm"><button class="close" value="cancel" aria-label="关闭">×</button><p class="section-kicker">UPLOAD</p><h2>分享你的视频</h2><p class="modal-desc">选择视频并补充一点信息，马上发布。</p><label class="dropzone" id="dropzone"><input id="videoFile" type="file" accept="video/mp4,video/webm,video/quicktime" required /><span class="upload-icon">↑</span><strong id="fileLabel">点击选择或拖入视频</strong><small>MP4、WebM 或 MOV，建议不超过 500MB</small></label><div class="field-row"><label>视频标题<input id="videoTitle" maxlength="50" placeholder="给视频取个名字" required /></label><label>分类<select id="videoCategory"><option>生活</option><option>旅行</option><option>自然</option><option>美食</option><option>创意</option></select></label></div><label>你的名字<input id="creatorName" maxlength="20" placeholder="匿名创作者" /></label><button class="primary submit" type="submit">发布视频 <span>↗</span></button></form></dialog>
+  <dialog id="playerDialog"><div class="player-shell"><button class="close player-close" id="closePlayer">×</button><video id="player" controls playsinline></video><div class="player-info"><div><h3 id="playerTitle"></h3><p id="playerCreator"></p></div><a id="playerDownload" class="download-btn" download>↓ 下载视频</a></div></div></dialog>
+  <div class="toast" id="toast">视频发布成功</div><script src="app.js"></script>
+</body>
+</html>
